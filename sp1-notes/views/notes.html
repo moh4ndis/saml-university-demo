@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <title>Portail Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f7f6;
+      margin: 0;
+      color: #1f2937;
+    }
+
+    header {
+      background: #164e45;
+      color: white;
+      padding: 22px 8%;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px #00000012;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 16px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th { background: #e7f0ee; }
+
+    .note {
+      color: #164e45;
+      font-weight: bold;
+    }
+    .logout-btn {
+      background: #c62828;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .logout-btn:hover {
+      background: #a51f1f;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>Université — Portail Notes</h2>
+  </header>
+
+  <main>
+    <form action="/logout" method="POST">
+      <button type="submit" class="logout-btn">
+        Se déconnecter
+      </button>
+    </form>
+    <div class="card">
+      <h1>Bonjour, Mohamed</h1>
+      <p>Consultez vos résultats universitaires.</p>
+
+      <table>
+        <tr>
+          <th>Module</th>
+          <th>Note</th>
+        </tr>
+        <tr>
+          <td>Sécurité informatique</td>
+          <td class="note">16/20</td>
+        </tr>
+        <tr>
+          <td>Réseaux</td>
+          <td class="note">14/20</td>
+        </tr>
+        <tr>
+          <td>Développement Web</td>
+          <td class="note">15/20</td>
+        </tr>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

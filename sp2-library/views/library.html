@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <title>Bibliothèque Universitaire</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f3f7f6;
+      color: #1f2937;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: #164e45;
+      color: white;
+      padding: 24px 8%;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 45px auto;
+      padding: 0 20px;
+    }
+
+    .resources {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px #00000012;
+    }
+
+    .card h3 {
+      color: #164e45;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e7f0ee;
+      color: #164e45;
+      border-radius: 5px;
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+    .logout-btn {
+      background: #c62828;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .logout-btn:hover {
+      background: #a51f1f;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>Université — Bibliothèque</h2>
+  </header>
+
+  <main>
+    <h1>Bienvenue, Mohamed</h1>
+    <p>
+      Accédez aux ressources de la bibliothèque
+      universitaire.
+    </p>
+     <form action="/logout" method="POST">
+      <button type="submit" class="logout-btn">
+        Se déconnecter
+      </button>
+    </form>
+
+    <div class="resources">
+      <div class="card">
+        <h3>Livres numériques</h3>
+        <p>Consultez les livres disponibles.</p>
+        <span class="tag">Accès autorisé</span>
+      </div>
+
+      <div class="card">
+        <h3>Articles scientifiques</h3>
+        <p>Découvrez les publications.</p>
+        <span class="tag">Accès autorisé</span>
+      </div>
+
+      <div class="card">
+        <h3>Ressources informatiques</h3>
+        <p>Explorez les ressources IT.</p>
+        <span class="tag">Accès autorisé</span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
