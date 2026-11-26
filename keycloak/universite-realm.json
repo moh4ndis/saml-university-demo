@@ -1,0 +1,53 @@
+{
+  "realm": "universite",
+  "enabled": true,
+  "users": [
+    {
+      "username": "student",
+      "enabled": true,
+      "firstName": "Demo",
+      "lastName": "Student",
+      "email": "student@example.invalid",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${DEMO_USER_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "http://localhost:3000/saml/metadata",
+      "name": "Notes portal",
+      "enabled": true,
+      "protocol": "saml",
+      "adminUrl": "http://localhost:3000/saml/acs",
+      "redirectUris": ["http://localhost:3000/saml/acs"],
+      "attributes": {
+        "saml.force.post.binding": "true",
+        "saml.server.signature": "true",
+        "saml.assertion.signature": "true",
+        "saml.client.signature": "false",
+        "saml.signature.algorithm": "RSA_SHA256"
+      }
+    },
+    {
+      "clientId": "http://localhost:3001/saml/metadata",
+      "name": "Library portal",
+      "enabled": true,
+      "protocol": "saml",
+      "adminUrl": "http://localhost:3001/saml/acs",
+      "redirectUris": ["http://localhost:3001/saml/acs"],
+      "attributes": {
+        "saml.force.post.binding": "true",
+        "saml.server.signature": "true",
+        "saml.assertion.signature": "true",
+        "saml.client.signature": "false",
+        "saml.signature.algorithm": "RSA_SHA256"
+      }
+    }
+  ]
+}

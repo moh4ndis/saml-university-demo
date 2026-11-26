@@ -1,0 +1,14 @@
+**
+!container/
+!container/start.js
+!sp1-notes/
+!sp1-notes/package*.json
+!sp1-notes/server.js
+!sp1-notes/extract-cert.js
+!sp1-notes/views/
+!sp1-notes/views/*.html
+!sp2-library/
+!sp2-library/package*.json
+!sp2-library/server.js
+!sp2-library/views/
+!sp2-library/views/*.html

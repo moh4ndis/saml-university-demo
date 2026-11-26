@@ -44,7 +44,7 @@ const samlStrategy = new SamlStrategy(
     callbackUrl:
       "http://localhost:3001/saml/acs",
 
-    idpCert: fs.readFileSync(
+    idpCert: process.env.SAML_IDP_CERT || fs.readFileSync(
       path.join(__dirname, "certs/keycloak.pem"),
       "utf8"
     ),
@@ -165,7 +165,7 @@ app.get("/logged-out", (req, res) => {
   `);
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, process.env.PORTAL_HOST || "127.0.0.1", () => {
   console.log(
     `Bibliothèque : http://localhost:${PORT}`
   );

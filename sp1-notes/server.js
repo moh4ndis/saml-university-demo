@@ -44,7 +44,7 @@ const samlStrategy = new SamlStrategy(
     callbackUrl:
       "http://localhost:3000/saml/acs",
 
-    idpCert: fs.readFileSync(
+    idpCert: process.env.SAML_IDP_CERT || fs.readFileSync(
       path.join(__dirname, "certs/keycloak.pem"),
       "utf8"
     ),
@@ -75,7 +75,7 @@ passport.deserializeUser((user, done) => {
   done(null, user);
 });
 
-// 4. Vérifier si Mohamed est connecté
+// 4. Vérifier si l’utilisateur est connecté
 function requireAuth(req, res, next) {
   if (req.isAuthenticated()) {
     return next();
@@ -126,7 +126,7 @@ app.post("/logout", (req, res, next) => {
 
     req.session.destroy((err) => {
       if (err) return next(err);
-      res.clearCookie("connect.sid");
+      res.clearCookie("notes.sid");
       res.redirect("/logged-out");
     });
   });
@@ -163,7 +163,7 @@ app.get("/logged-out", (req, res) => {
   `);
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, process.env.PORTAL_HOST || "127.0.0.1", () => {
   console.log(
     `Portail Notes : http://localhost:${PORT}`
   );

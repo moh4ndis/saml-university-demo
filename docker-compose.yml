@@ -1,14 +1,45 @@
 services:
   keycloack:
-    image: quay.io/keycloak/keycloak:latest
-    container_name: keycloak
-    command: start-dev
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: ["start-dev", "--import-realm"]
     environment:
-        - KEYCLOAK_ADMIN=admin
-        - KEYCLOAK_ADMIN_PASSWORD=admin
+      KC_HOSTNAME: http://localhost:8080
+      DEMO_USER_PASSWORD: ${DEMO_USER_PASSWORD:?Set DEMO_USER_PASSWORD before starting Keycloak}
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Set KEYCLOAK_ADMIN_PASSWORD before starting Keycloak}
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     volumes:
       - keycloak_data:/opt/keycloak/data
+      - ./keycloak/universite-realm.json:/opt/keycloak/data/import/universite-realm.json:ro
+
+  notes:
+    init: true
+    build:
+      context: .
+      dockerfile: container/Dockerfile
+      args:
+        PORTAL: sp1-notes
+    depends_on:
+      - keycloack
+    environment: &portal-environment
+      PORTAL_HOST: 0.0.0.0
+      KEYCLOAK_METADATA_URL: http://keycloack:8080/realms/universite/protocol/saml/descriptor
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  library:
+    init: true
+    build:
+      context: .
+      dockerfile: container/Dockerfile
+      args:
+        PORTAL: sp2-library
+    depends_on:
+      - keycloack
+    environment: *portal-environment
+    ports:
+      - "127.0.0.1:3001:3001"
+
 volumes:
   keycloak_data:
